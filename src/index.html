@@ -21,12 +21,12 @@
 
   <body class="font-['Rubik']">
     <header
-      class="flex items-center justify-between md:justify-around px-4 py-10"
+      class="flex items-center justify-between md:justify-between md:px-14 lg:px-0 lg:justify-around px-4 py-10"
     >
       <div class="h-8 bg-no-repeat">
         <img src="../images/logo-bookmark.svg" alt="logo bookmark" />
       </div>
-      <nav class="hidden md:block">
+      <nav class="hidden sm:block">
         <ul
           class="flex items-center gap-10 uppercase text-[12px] text-[#939292]"
         >
@@ -42,7 +42,7 @@
           </li>
         </ul>
       </nav>
-      <div class="sidebar-btn md:hidden flex items-center">
+      <div class="sidebar-btn sm:hidden flex items-center">
         <button>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -117,10 +117,10 @@
           />
         </div>
         <div
-          class="text-center w-96 mx-auto flex flex-col items-center gap-5 md:gap-8 px-10 md:pl-0"
+          class="text-center w-96 mx-auto flex flex-col items-center gap-5 md:gap-8 px-10 md:px-6 lg:pl-0"
         >
           <h1
-            class="text-2xl md:text-4xl md:text-left font-medium text-[hsl(229,31%,21%)]"
+            class="text-2xl lg:text-4xl md:text-left font-medium text-[hsl(229,31%,21%)]"
           >
             A Simple Bookmark Manager
           </h1>
@@ -129,7 +129,9 @@
             Open a new browser tab and see your sites load instantly. Try if for
             free.
           </p>
-          <div class="flex md:self-start gap-3 mt-2">
+          <div
+            class="flex md:self-start gap-3 mt-2 md:flex md:flex-col lg:flex-row"
+          >
             <button
               class="px-3 py-2 rounded-sm text-white bg-[hsl(231,69%,60%)] cursor-pointer"
             >
@@ -160,17 +162,17 @@
             class="flex flex-col md:flex-row items-center relative text-center text-lg gap-5 divide-y divide-[hsl(0,3%,61%)] border-[hsl(0,3%,61%)] border-t border-b md:divide-y-0 md:border-t-0"
           >
             <li
-              class="list-of-bookmarks w-full py-4 before:absolute before:bottom-32 before:h-0.5 before:w-44 md:before:absolute md:before:bottom-0 md:before:h-0.5 md:before:w-44 md:hover:text-[hsl(0,94%,66%)] md:hover:cursor-pointer"
+              class="list-of-bookmarks w-full py-4 before:absolute before:bottom-32 before:h-0.5 before:w-44 md:before:absolute md:before:bottom-0 md:before:h-0.5 md:before:w-44 hover:text-[hsl(0,94%,66%)] hover:cursor-pointer"
             >
               Simple Bookmarking
             </li>
             <li
-              class="list-of-bookmarks w-full pb-4 before:absolute before:bottom-16 before:h-0.5 before:w-37.5 md:py-4 md:before:absolute md:before:bottom-0 md:before:h-0.5 md:before:w-37.5 md:hover:text-[hsl(0,94%,66%)] md:hover:cursor-pointer"
+              class="list-of-bookmarks w-full pb-4 before:absolute before:bottom-16 before:h-0.5 before:w-37.5 md:py-4 md:before:absolute md:before:bottom-0 md:before:h-0.5 md:before:w-37.5 hover:text-[hsl(0,94%,66%)] hover:cursor-pointer"
             >
               Speedy Searching
             </li>
             <li
-              class="list-of-bookmarks w-full pb-4 before:absolute before:bottom-0 before:h-0.5 before:w-28 md:py-4 md:before:absolute md:before:bottom-0 md:before:h-0.5 md:before:w-28 md:hover:text-[hsl(0,94%,66%)] md:hover:cursor-pointer"
+              class="list-of-bookmarks w-full pb-4 before:absolute before:bottom-0 before:h-0.5 before:w-28 md:py-4 md:before:absolute md:before:bottom-0 md:before:h-0.5 md:before:w-28 hover:text-[hsl(0,94%,66%)] hover:cursor-pointer"
             >
               Easy Sharing
             </li>
@@ -180,7 +182,9 @@
 
       <section class="bookmarks-box space-y-24 md:flex"></section>
 
-      <section class="mt-48 md:mt-16 space-y-10">
+      <section
+        class="mt-48 md:mt-16 space-y-10 md:flex md:flex-col lg:items-center md:justify-center"
+      >
         <div class="text-center flex flex-col md:items-center gap-3">
           <h2 class="text-2xl font-medium text-[hsl(229,31%,21%)]">
             Download the extension
@@ -192,7 +196,7 @@
         </div>
 
         <div
-          class="grid grid-cols-1 md:grid-cols-3 md:gap-x-5 md:w-5xl md:justify-self-center gap-y-5 justify-center px-12"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-x-5 lg:w-5xl md:justify-self-center gap-y-5 justify-center px-12"
         >
           <div
             class="shadow-lg rounded-lg py-8 flex flex-col items-center gap-6 justify-center"
@@ -213,7 +217,7 @@
             </button>
           </div>
           <div
-            class="shadow-lg rounded-lg py-8 flex flex-col items-center gap-6 justify-center "
+            class="shadow-lg rounded-lg py-8 flex flex-col items-center gap-6 justify-center"
           >
             <img src="../images/logo-firefox.svg" alt="logo firefox" />
             <div
@@ -231,7 +235,7 @@
             </button>
           </div>
           <div
-            class="shadow-lg rounded-lg py-8 flex flex-col items-center gap-6 justify-center "
+            class="shadow-lg rounded-lg py-8 flex md:col-span-2 md:w-sm md:justify-self-center lg:justify-self-auto lg:w-auto lg:col-span-1 flex-col items-center gap-6 justify-center"
           >
             <img src="../images/logo-opera.svg" alt="logo opera" />
             <div
@@ -248,7 +252,6 @@
               Add & Install Extension
             </button>
           </div>
-          
         </div>
       </section>
 
@@ -350,14 +353,14 @@
             <div
               class="bg-white border-2 border-[hsl(0,94%,66%)] py-2 px-3 flex rounded-sm"
             >
-              <input type="text" class="outline-none" />
+              <input type="text" class="inpEmail outline-none" />
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke-width="1.5"
                 stroke="currentColor"
-                class="size-6 fill-[hsl(0,94%,66%)]"
+                class="errorIcon size-6 fill-[hsl(0,94%,66%)] hidden"
               >
                 <path
                   stroke-linecap="round"
@@ -366,7 +369,7 @@
                 />
               </svg>
             </div>
-            <div class="text-[11px] text-white hidden">
+            <div class="errorMessage text-[11px] text-white hidden">
               <p>Whoops, make sure it's an email</p>
             </div>
           </div>
@@ -381,7 +384,7 @@
 
     <footer class="bg-[hsl(229,31%,21%)] text-[hsl(0,0%,97%)] py-7 w-full">
       <div
-        class="max-w-6xl mx-auto gap-8 flex flex-col md:flex-row items-center justify-between py-5 md:py-0"
+        class="max-w-6xl mx-auto gap-8 flex flex-col md:flex-row items-center justify-between md:justify-around lg:justify-between py-5 md:py-0"
       >
         <div
           class="uppercase flex flex-col md:flex-row items-center gap-5 md:gap-12 text-sm tracking-[2px]"

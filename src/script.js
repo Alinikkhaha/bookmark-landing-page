@@ -3,6 +3,9 @@ const closeSidebar = document.querySelector(".closeSidebar");
 const sidebar = document.querySelector(".sidebar");
 const bookmarks_box = document.querySelector(".bookmarks-box");
 const list_of_bookmarks = document.querySelectorAll(".list-of-bookmarks");
+const inpEmail = document.querySelector(".inpEmail");
+const errorMessage = document.querySelector(".errorMessage");
+const errorIcon = document.querySelector(".errorIcon");
 
 sidebarBtn.addEventListener("click", () => {
   sidebar.classList.remove("hidden");
@@ -81,7 +84,7 @@ function loadTab(name) {
 function featureTab(e, name) {
   return `
     <div
-      class="flex justify-center relative before:absolute before:left-0 before:top-10 before:rounded-tr-full before:rounded-br-full before:-z-10 before:w-[300px] before:bg-indigo-600 before:h-56 md:before:w-[400px] md:before:h-72"
+      class="flex justify-center relative before:absolute before:left-0 before:top-10 before:rounded-tr-full before:rounded-br-full before:-z-10 before:w-[300px] before:bg-indigo-600 before:h-56 md:before:w-[400px] md:before:h-72 "
       >
           <img
             src="../images/${e.image}"
@@ -90,12 +93,12 @@ function featureTab(e, name) {
           />
         </div>
         <div
-          class="text-center md:text-left w-96 mx-auto flex flex-col items-center md:items-start gap-5 md:gap-8 px-10 md:px-0"
+          class="text-center md:text-left w-96 mx-auto flex flex-col items-center md:items-start gap-5 md:gap-8 px-10 md:px-0 md:px-12 lg:px-0"
         >
-          <h1 class="text-2xl md:text-3xl font-medium text-[hsl(229,31%,21%)]">
+          <h1 class="text-2xl md:text-2xl lg:text-3xl font-medium text-[hsl(229,31%,21%)]">
             ${e.name}
           </h1>
-          <p class="text-[hsl(0,3%,61%)]">
+          <p class="text-[hsl(0,3%,61%)] ">
             ${e.description}
           </p>
           <button
@@ -119,4 +122,19 @@ list_of_bookmarks.forEach((item) => {
     );
     loadTab(filterName[0]);
   });
+});
+
+inpEmail.addEventListener("blur", (e) => {
+  if (e.target.value.trim() == "") return;
+
+  const validateEmail =
+    /^(?=.{1,254}$)(?=.{1,64}@)(?:[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-zA-Z0-9-]*[a-zA-Z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/i;
+
+  if (!validateEmail.test(e.target.value)) {
+    errorMessage.classList.remove("hidden");
+    errorIcon.classList.remove("hidden");
+  } else {
+    errorMessage.classList.add("hidden");
+    errorIcon.classList.add("hidden");
+  }
 });
