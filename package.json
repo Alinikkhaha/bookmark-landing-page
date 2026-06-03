@@ -1,0 +1,16 @@
+{
+  "name": "bookmark-landing-page-master(2)",
+  "version": "1.0.0",
+  "description": "![Design preview for the Bookmark landing page coding challenge](preview.jpg)",
+  "main": "index.js",
+  "scripts": {
+    "css": "npx @tailwindcss/cli -i ./input.css -o ./src/style.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "tailwindcss": "^4.3.0"
+  }
+}
